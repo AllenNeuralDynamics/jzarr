@@ -6,7 +6,7 @@
 
     <groupId>dev.zarr</groupId>
     <artifactId>jzarr</artifactId>
-    <version>0.4.3-SNAPSHOT</version>
+    <version>0.4.6-SNAPSHOT</version>
 
     <name>JZarr</name>
 
@@ -63,6 +63,12 @@
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
             <version>2.12.7.1</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.github.luben</groupId>
+            <artifactId>zstd-jni</artifactId>
+            <version>1.5.5-11</version>
         </dependency>
 
         <dependency>
@@ -273,23 +279,6 @@
                         <includes>**/*.java</includes>
                     </configuration>
              </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-gpg-plugin</artifactId>
-                <version>1.6</version>
-                <executions>
-                    <execution>
-                    <id>sign-artifacts</id>
-                    <phase>verify</phase>
-                    <goals>
-                        <goal>sign</goal>
-                    </goals>
-                    <configuration>
-                        <keyname>9F88D86AD9A0D91E</keyname>
-                    </configuration>
-                    </execution>
-                </executions>
-            </plugin>
         </plugins>
 
     </build>

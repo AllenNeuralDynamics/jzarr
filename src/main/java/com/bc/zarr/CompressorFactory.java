@@ -47,6 +47,9 @@ import java.util.zip.DeflaterOutputStream;
 import java.util.zip.Inflater;
 import java.util.zip.InflaterInputStream;
 
+import com.github.luben.zstd.ZstdOutputStream;
+import com.github.luben.zstd.ZstdInputStream;
+
 public class CompressorFactory {
 
     public final static Compressor nullCompressor = new NullCompressor();
@@ -57,6 +60,7 @@ public class CompressorFactory {
         Map<String, Class<? extends Compressor>> compressors = new HashMap<>();
         compressors.put("null", NullCompressor.class);
         compressors.put("zlib", ZlibCompressor.class);
+        compressors.put("zstd", ZstdCompressor.class);
         compressors.put("blosc", BloscCompressor.class);
 
         return compressors;
@@ -191,6 +195,34 @@ public class CompressorFactory {
         @Override
         public void uncompress(InputStream is, OutputStream os) throws IOException {
             passThrough(is, os);
+        }
+    }
+
+    private static class ZstdCompressor extends Compressor {
+        protected ZstdCompressor(Map<String, Object> map) {
+        }
+
+        public String toString() {
+            return "compressor=" + getId();
+        }
+
+        @Override
+        public String getId() {
+            return "zstd";
+        }
+
+        @Override
+        public void compress(InputStream is, OutputStream os) throws IOException {
+            try (final ZstdOutputStream dos = new ZstdOutputStream(os)) {
+                passThrough(is, dos);
+            }
+        }
+
+        @Override
+        public void uncompress(InputStream is, OutputStream os) throws IOException {
+            try (final ZstdInputStream iis = new ZstdInputStream(is)) {
+                passThrough(iis, os);
+            }
         }
     }
 
